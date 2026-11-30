@@ -1,7 +1,7 @@
 /**
  * @fileoverview القالب الأساسي الدلالي لكل صفحات موسوعة «بلدان» (RTL، SEO، JSON-LD، Critical CSS).
  */
-import { escapeHtml } from '../lib/format.mjs';
+import { escapeHtml } from '../src/lib/format.js';
 
 /**
  * توليد HTML الكامل للصفحة.
