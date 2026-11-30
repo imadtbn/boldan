@@ -1,7 +1,7 @@
 /**
  * @fileoverview قالب الصفحة الرئيسية لموسوعة «بلدان».
  */
-import { escapeHtml, formatNumberHtml } from '../lib/format.mjs';
+import { escapeHtml, formatNumberHtml } from '../src/lib/format.js';
 
 /**
  * توليد محتوى الصفحة الرئيسية.
