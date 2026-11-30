@@ -1,0 +1,14 @@
+{
+  "name": "boldan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "موسوعة بلدان — موسوعة عربية شاملة لدول العالم (موقع ثابت عالي الأداء).",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:root": "BASE_PATH=/ node scripts/build.mjs"
+  }
+}
