@@ -1,0 +1,30 @@
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-block-start: calc(var(--header-height) + var(--space-4));
+  }
+
+  body {
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+    margin-block: 0;
+  }
+
+  img, svg, picture {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+}

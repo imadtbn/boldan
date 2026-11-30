@@ -1,0 +1,542 @@
+@layer components {
+  /* الشريط العلوي */
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background: var(--color-surface);
+    border-block-end: 1px solid var(--color-border-subtle);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .site-header__inner {
+    min-block-size: var(--header-height);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    min-block-size: var(--touch-min);
+  }
+
+  .brand__mark {
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-min);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current="page"] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  /* الأزرار */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: var(--touch-min);
+    min-inline-size: var(--touch-min);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--color-surface-alt);
+    border-color: var(--color-primary);
+  }
+
+  .btn--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .btn--primary:hover {
+    background: var(--color-primary-hover);
+    color: #ffffff;
+  }
+
+  .btn--ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  /* مسار التنقل */
+  .breadcrumbs {
+    padding-block: var(--space-4) var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  .breadcrumbs__item + .breadcrumbs__item::before {
+    content: "‹";
+    margin-inline-end: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  /* البطل الرئيسي في الرئيسية */
+  .hero {
+    background: linear-gradient(135deg, var(--color-primary-soft), var(--color-surface));
+    border-block-end: 1px solid var(--color-border-subtle);
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .hero__inner {
+    max-inline-size: 48rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+
+  .search-form__input {
+    flex: 1 1 16rem;
+    min-block-size: 3rem;
+    padding-inline: var(--space-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  /* البطاقات */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    container-type: inline-size;
+  }
+
+  .card__title {
+    margin-block-end: var(--space-2);
+  }
+
+  .card__meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .country-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .country-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+  }
+
+  .country-card__flag {
+    inline-size: 4.5rem;
+    block-size: 3rem;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  /* رأس صفحة الدولة */
+  .country-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4) var(--space-5);
+    border-block-end: 1px solid var(--color-border-subtle);
+    margin-block-end: var(--space-5);
+  }
+
+  .country-hero__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .country-hero__flag {
+    inline-size: 5.5rem;
+    block-size: 3.67rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+
+  .country-hero__official {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-1);
+  }
+
+  .country-hero__summary {
+    font-size: var(--text-base);
+    max-inline-size: 72ch;
+  }
+
+  .country-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* صندوق بطاقة الدولة Infobox وفهرس المحتويات TOC */
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    background: var(--color-surface-alt);
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: var(--touch-min);
+  }
+
+  .panel__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .panel__summary::after {
+    content: "▾";
+    font-size: 1rem;
+    transition: transform 0.15s ease;
+  }
+
+  .panel[open] > .panel__summary::after {
+    transform: rotate(180deg);
+  }
+
+  .panel__body {
+    padding: var(--space-4);
+  }
+
+  .infobox-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .infobox-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--color-border-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .infobox-row:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .infobox-row dt {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .infobox-row dd {
+    font-weight: 700;
+    text-align: end;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+  }
+
+  .toc-list a {
+    display: block;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .toc-list a:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  /* أقسام المحتوى الموسوعي */
+  .content-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .content-section__title {
+    padding-block-end: var(--space-2);
+    border-block-end: 2px solid var(--color-primary-soft);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-3);
+  }
+
+  .fact-box {
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .fact-box__label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    display: block;
+  }
+
+  .fact-box__value {
+    font-weight: 700;
+    font-size: var(--text-base);
+    margin-block-start: var(--space-1);
+    display: block;
+  }
+
+  .fact-box__source {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-1);
+    display: block;
+  }
+
+  /* الخريطة */
+  .map-box {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface-alt);
+  }
+
+  .map-box__canvas {
+    min-block-size: 16rem;
+  }
+
+  .map-box__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-block-start: 1px solid var(--color-border-subtle);
+    font-size: var(--text-sm);
+  }
+
+  /* الخط الزمني التاريخي */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    border-inline-start: 3px solid var(--color-primary);
+    padding-inline-start: var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .timeline__item {
+    position: relative;
+  }
+
+  .timeline__year {
+    display: inline-block;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    padding-block: 0.1rem;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    margin-inline-end: var(--space-2);
+  }
+
+  /* بطاقة الوقت الحي */
+  .clock-card {
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .clock-card__time {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  /* الأسئلة الشائعة */
+  .faq-list {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .faq-item {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    padding-inline: var(--space-4);
+  }
+
+  .faq-item__q {
+    cursor: pointer;
+    font-weight: 700;
+    padding-block: var(--space-3);
+    min-block-size: var(--touch-min);
+  }
+
+  .faq-item__a {
+    padding-block-end: var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  /* الشارات والوسوم */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  a.tag:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  /* التذييل */
+  .site-footer {
+    margin-block-start: var(--space-7);
+    background: var(--color-surface);
+    border-block-start: 1px solid var(--color-border-subtle);
+    padding-block: var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .site-footer__links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .back-to-top {
+    position: fixed;
+    inset-block-end: var(--space-4);
+    inset-inline-end: var(--space-4);
+    z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+}

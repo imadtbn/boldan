@@ -1,0 +1,61 @@
+@layer layout {
+  .container {
+    inline-size: min(100% - var(--space-5), var(--container-max));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  }
+
+  /* تخطيط صفحة الدولة: Mobile-first ثم عمودان مع شريط جانبي لاصق */
+  .country-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .country-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .country-article {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 64rem) {
+    .country-layout {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: var(--space-6);
+    }
+
+    .country-sidebar {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + var(--space-4));
+      order: 2;
+    }
+
+    .country-article {
+      order: 1;
+    }
+  }
+}

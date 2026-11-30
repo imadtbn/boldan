@@ -1,0 +1,19 @@
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .stack-sm { display: flex; flex-direction: column; gap: var(--space-2); }
+  .stack-md { display: flex; flex-direction: column; gap: var(--space-4); }
+  .text-muted { color: var(--color-text-muted); }
+  .text-sm { font-size: var(--text-sm); }
+  .mt-4 { margin-block-start: var(--space-4); }
+}
