@@ -1,7 +1,7 @@
 /**
  * @fileoverview قالب صفحة الدولة الكامل وفق ترتيب الأقسام المعتمد (البند 7).
  */
-import { escapeHtml, formatNumberHtml, formatUsdBillionsHtml } from '../lib/format.mjs';
+import { escapeHtml, formatNumberHtml, formatUsdBillionsHtml } from '../src/lib/format.js';
 
 /**
  * توليد سطر مصدر مصغّر داخل بطاقة حقيقة.
