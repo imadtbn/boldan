@@ -12,10 +12,10 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 import { validateCountry } from '../src/lib/validate.mjs';
-import { escapeHtml } from '../src/lib/format.mjs';
-import { renderLayout } from '../src/templates/layout.mjs';
-import { renderHomePage } from '../src/templates/home.mjs';
-import { renderCountryPage } from '../src/templates/country.mjs';
+import { escapeHtml } from '../src/lib/format.js';
+import { renderLayout } from '../templates/layout.mjs';
+import { renderHomePage } from '../templates/home.mjs';
+import { renderCountryPage } from '../templates/country.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
